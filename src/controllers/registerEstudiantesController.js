@@ -47,10 +47,10 @@ timeOut: null
 
         await newEstudiante.save()
 
-        const verificationToken = crypto.randomBytes(3).toString("hex")
+        const verificationCode = crypto.randomBytes(3).toString("hex")
 
         const tokenCode = jsonwebtoken.sign(
-            {email, verificationToken},
+            {email, verificationCode},
             config.JWT.secret,
             {expiresIn: "15m"}
         )
@@ -69,7 +69,7 @@ timeOut: null
             from: config.email.user_email,
             to: email,
             subject: "Verificación de cuenta",
-            text: "Para verificar tu cuenta utiliza este código: " + verificationToken + " expira en 15 minutos"
+            text: "Para verificar tu cuenta utiliza este código: " + verificationCode + " expira en 15 minutos"
         }
 
         transpoter.sendMail(mailOptions, (error, info) => {
@@ -102,16 +102,16 @@ registerController.verifyCode = async (req, res) => {
             return res.status(400).json({message: "Invalid code"})
         }
 
-        const Estudiante = await estudianteModel.findOne({email})
-        Estudiante.isVerified = true
-        await Estudiante.save()
+        const estudiante = await estudianteModel.findOne({email})
+        estudiante.isVerified = true
+        await estudiante.save()
 
         res.clearCookie("verificationToken")
 
         res.json({message: "Email verified succefuly"})
 
     } catch (error) {
-        console.error("Verify code Estudiante error" + error);
+        console.error("Verify code estudiante error" + error);
         return res.status(500).json({message: "Internal sever error"})
     }
 }

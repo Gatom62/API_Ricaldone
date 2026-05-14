@@ -56,6 +56,7 @@ referenceNumber,
 pagoController.updatePago = async (req, res) => {
     try {
         // Solicitamos los datos
+        const {id} = req.params
         const { student_id,
 amount,
 paymentDate,
@@ -63,8 +64,8 @@ method,
 status,
 referenceNumber, } = req.body
 
-        const updatePago = new pagoModel.findByIdAndUpdate(
-          req.params.id,
+        const updatePago = await pagoModel.findByIdAndUpdate(
+          id,
         {
 student_id,
 amount,
@@ -85,11 +86,11 @@ referenceNumber,
         }
 
         // Por si lo encuentra y lo actualiza
-        return res.status(200).json({message: "Pago deleted", data: updatePago})
+        return res.status(200).json({message: "Pago update", data: updatePago})
 
     } catch (error) {
         console.error("Update pago error" + error);
-        return res.status(500).json({message: "Pago update"})
+        return res.status(500).json({message: "Internal server error"})
     }
 }
 

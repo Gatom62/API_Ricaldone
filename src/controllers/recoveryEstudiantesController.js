@@ -44,7 +44,7 @@ recoveryController.requestCode = async (req, res) => {
             to: email,
             subject: "Correo de recuperacion",
             body: "Use this code to recovery account",
-            html: HTMLRecoveryEmail
+            html: HTMLRecoveryEmail(code)
         }
 
         transporter.sendMail(mailtOptions, (error, info) => {
@@ -119,7 +119,7 @@ recoveryController.newPassowrd = async (req, res) => {
 
         res.clearCookie("recoveryCookie")
 
-        return res(200).json({message: "Password update"})
+        return res.status(200).json({message: "Password update"})
 
     } catch (error) {
         console.error("New password estudiante error" + error);

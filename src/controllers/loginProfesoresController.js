@@ -22,7 +22,7 @@ loginController.login = async (req, res) => {
             return res.status(403).json({message: "Account blocked"})
         }
 
-        const isMatch = await bcrypt.compare(password.profesorFound.password)
+        const isMatch = await bcrypt.compare(password, profesorFound.password)
 
         if (!isMatch) {
             
@@ -60,7 +60,7 @@ loginController.login = async (req, res) => {
         
     } catch (error) {
         console.error("Login profesor error" + error);
-        return res.status(500).json({message: "Materia update"})
+        return res.status(500).json({message: "Internal server errro"})
     }
 }
 

@@ -45,10 +45,10 @@ timeOut: null
 
         await newProfesor.save()
 
-        const verificationToken = crypto.randomBytes(3).toString("hex")
+        const verificationCode = crypto.randomBytes(3).toString("hex")
 
         const tokenCode = jsonwebtoken.sign(
-            {email, verificationToken},
+            {email, verificationCode},
             config.JWT.secret,
             {expiresIn: "15m"}
         )
@@ -67,7 +67,7 @@ timeOut: null
             from: config.email.user_email,
             to: email,
             subject: "Verificación de cuenta",
-            text: "Para verificar tu cuenta utiliza este código: " + verificationToken + " expira en 15 minutos"
+            text: "Para verificar tu cuenta utiliza este código: " + verificationCode + " expira en 15 minutos"
         }
 
         transpoter.sendMail(mailOptions, (error, info) => {
@@ -93,7 +93,7 @@ registerController.verifyCode = async (req, res) => {
         const token = req.cookies.verificationToken
 
         const decoded = jsonwebtoken.verify(token, config.JWT.secret)
-        
+
         const { email, verificationCode : storedCode} = decoded
 
         if (verificationCodeRequest !== storedCode) {

@@ -22,7 +22,7 @@ loginController.login = async (req, res) => {
             return res.status(403).json({message: "Account blocked"})
         }
 
-        const isMatch = await bcrypt.compare(password.profesorFound.password)
+        const isMatch = await bcrypt.compare(password, profesorFound.password)
 
         if (!isMatch) {
             

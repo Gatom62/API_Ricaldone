@@ -45,12 +45,13 @@ profesorController.insertProfesores = async (req, res) => {
 // UPDATE
 profesorController.updateProfesores = async (req, res) => {
     try {
-        const { name, lastName, email, password, phone, hireDate, isActive, isVerified, loginAttempts, timeOut } = req.body
+        const {id} = req.params
+        const { name, lastName, email, password, phone, hireDate } = req.body
 
-        const updateProfesor = new profesorModel.findByIdAndUpdate(
-            req.params.id,
+        const updateProfesor = await profesorModel.findByIdAndUpdate(
+            id,
         {
-            name, lastName, email, phone, hireDate, isActive, isVerified, loginAttempts, timeOut
+            name, lastName, email, phone, hireDate
         },
         {
             new: true,
@@ -64,11 +65,11 @@ profesorController.updateProfesores = async (req, res) => {
         }
 
         // Por si lo encuentra y lo actualiza
-        return res.status(200).json({message: "Profesor deleted", data: updateProfesor})
+        return res.status(200).json({message: "Profesor update", data: updateProfesor})
 
     } catch (error) {
         console.error("Update profesores error" + error);
-        return res.status(500).json({message: "Profesor update"})
+        return res.status(500).json({message: "Internal server error"})
     }
 }
 

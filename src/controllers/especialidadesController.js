@@ -51,7 +51,7 @@ especialidadController.updateEspecialidad = async (req, res) => {
         const { specialityName,
 isVailable,} = req.body
 
-        const updateEspecialidad = new especialidadModel.findByIdAndUpdate(
+        const updateEspecialidad = await especialidadModel.findByIdAndUpdate(
             req.params.id,
         {
 specialityName,
@@ -69,11 +69,11 @@ isVailable,
         }
 
         // Por si lo encuentra y lo actualiza
-        return res.status(200).json({message: "Especialidad deleted", data: updateEspecialidad})
+        return res.status(200).json({message: "Especialidad update", data: updateEspecialidad})
 
     } catch (error) {
         console.error("Update Especialidad error" + error);
-        return res.status(500).json({message: "Especialidad update"})
+        return res.status(500).json({message: "Internal server error"})
     }
 }
 

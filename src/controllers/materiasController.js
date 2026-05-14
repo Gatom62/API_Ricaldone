@@ -49,12 +49,13 @@ isVailable: true,
 // UPDATE
 materiaController.updateMateria = async (req, res) => {
     try {
+        const {id} = req.params
         const { subjectName,
 teacher_id,
 isVailable, } = req.body
 
-        const updateMateria = new materiaModel.findByIdAndUpdate(
-req.params.id,
+        const updateMateria = await materiaModel.findByIdAndUpdate(
+            id,
         {
 subjectName,
 teacher_id,
@@ -72,7 +73,7 @@ isVailable,
         }
 
         // Por si lo encuentra y lo actualiza
-        return res.status(200).json({message: "Materia deleted", data: updateMateria})
+        return res.status(200).json({message: "Materia update", data: updateMateria})
 
     } catch (error) {
         console.error("Update Materia error" + error);
@@ -83,7 +84,8 @@ isVailable,
 // DELETE
 materiaController.deleteMateria = async (req, res) => {
     try {
-        const deleteMateria = await materiaModel.findByIdAndDelete(req.params.id)
+        const {id} = req.params
+        const deleteMateria = await materiaModel.findByIdAndDelete(id)
 
         // Si no encuentra el id
         if (!deleteMateria) {

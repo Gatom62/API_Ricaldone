@@ -29,7 +29,6 @@ estudianteController.insertEstudiante = async (req, res) => {
         const { name,
 lastName,
 email,
-password,
 birthdate,
 speciality_id,
 carnet,
@@ -42,7 +41,6 @@ timeOut } = req.body
             name,
 lastName,
 email,
-password,
 birthdate,
 speciality_id,
 carnet,
@@ -66,6 +64,7 @@ timeOut: null
 estudianteController.updateEsutiante = async (req, res) => {
     try {
         // Solicitamos los datos
+        const {id} = req.params
         const { name,
 lastName,
 email,
@@ -78,8 +77,8 @@ isVerified,
 loginAttempts,
 timeOut } = req.body
 
-        const updateEstudiante = new estudianteModel.findByIdAndUpdate(
-            req.params.id,
+        const updateEstudiante = await estudianteModel.findByIdAndUpdate(
+            id,
         {
             name,
 lastName,
@@ -105,11 +104,11 @@ timeOut
         }
 
         // Por si lo encuentra y lo actualiza
-        return res.status(200).json({message: "Estudiante deleted", data: updateEstudiante})
+        return res.status(200).json({message: "Estudiante update", data: updateEstudiante})
 
     } catch (error) {
         console.error("Update estudiante error" + error);
-        return res.status(500).json({message: "Estudiante update"})
+        return res.status(500).json({message: "Internal server error"})
     }
 }
 
