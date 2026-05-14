@@ -66,7 +66,6 @@ timeOut: null
 estudianteController.updateEsutiante = async (req, res) => {
     try {
         // Solicitamos los datos
-        const {id} = req.params.id
         const { name,
 lastName,
 email,
@@ -80,7 +79,7 @@ loginAttempts,
 timeOut } = req.body
 
         const updateEstudiante = new estudianteModel.findByIdAndUpdate(
-            id,
+            req.params.id,
         {
             name,
 lastName,
@@ -117,10 +116,8 @@ timeOut
 // DELETE
 estudianteController.deleteEstudiante = async (req, res) => {
     try {
-        // Solicitamos los datos
-        const {id} = req.params.id
 
-        const deleteEstudiante = await estudianteModel.findByIdAndDelete(id)
+        const deleteEstudiante = await estudianteModel.findByIdAndDelete(req.params.id)
 
         // Si no encuentra el id
         if (!deleteEstudiante) {

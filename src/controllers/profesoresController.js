@@ -45,12 +45,10 @@ profesorController.insertProfesores = async (req, res) => {
 // UPDATE
 profesorController.updateProfesores = async (req, res) => {
     try {
-        // Solicitamos los datos
-        const {id} = req.params.id
         const { name, lastName, email, password, phone, hireDate, isActive, isVerified, loginAttempts, timeOut } = req.body
 
         const updateProfesor = new profesorModel.findByIdAndUpdate(
-            id,
+            req.params.id,
         {
             name, lastName, email, phone, hireDate, isActive, isVerified, loginAttempts, timeOut
         },
@@ -77,10 +75,7 @@ profesorController.updateProfesores = async (req, res) => {
 // DELETE
 profesorController.deleteProfesores = async (req, res) => {
     try {
-        // Solicitamos los datos
-        const {id} = req.params.id
-
-        const deleteProfesor = await profesorModel.findByIdAndDelete(id)
+        const deleteProfesor = await profesorModel.findByIdAndDelete(req.params.id)
 
         // Si no encuentra el id
         if (!deleteProfesor) {

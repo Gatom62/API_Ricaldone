@@ -56,7 +56,6 @@ referenceNumber,
 pagoController.updatePago = async (req, res) => {
     try {
         // Solicitamos los datos
-        const {id} = req.params.id
         const { student_id,
 amount,
 paymentDate,
@@ -65,7 +64,7 @@ status,
 referenceNumber, } = req.body
 
         const updatePago = new pagoModel.findByIdAndUpdate(
-            id,
+          req.params.id,
         {
 student_id,
 amount,
@@ -97,10 +96,8 @@ referenceNumber,
 // DELETE
 pagoController.deletePago = async (req, res) => {
     try {
-        // Solicitamos los datos
-        const {id} = req.params.id
 
-        const deletePago = await pagoModel.findByIdAndDelete(id)
+        const deletePago = await pagoModel.findByIdAndDelete(req.params.id)
 
         // Si no encuentra el id
         if (!deletePago) {

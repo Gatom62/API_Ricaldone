@@ -48,12 +48,11 @@ isVailable: true,
 especialidadController.updateEspecialidad = async (req, res) => {
     try {
         // Solicitamos los datos
-        const {id} = req.params.id
         const { specialityName,
 isVailable,} = req.body
 
         const updateEspecialidad = new especialidadModel.findByIdAndUpdate(
-            id,
+            req.params.id,
         {
 specialityName,
 isVailable,
@@ -81,10 +80,8 @@ isVailable,
 // DELETE
 especialidadController.deleteEspecialidad = async (req, res) => {
     try {
-        // Solicitamos los datos
-        const {id} = req.params.id
 
-        const deleteEspecialidad = await especialidadModel.findByIdAndDelete(id)
+        const deleteEspecialidad = await especialidadModel.findByIdAndDelete(req.params.id)
 
         // Si no encuentra el id
         if (!deleteEspecialidad) {
