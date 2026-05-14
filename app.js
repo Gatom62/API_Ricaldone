@@ -12,7 +12,7 @@ import pagosMatriculasRoutes from "./src/routes/pagosMatriculas.js"
 
 // Para iniciar sesion
 
-// Profesores
+// Profesoress
 import loginProfesoresRoutes from "./src/routes/loginProfesores.js"
 import registerProfesoresRoutes from "./src/routes/registerProfesores.js"
 import recoveryPasswordProfesoresRoutes from "./src/routes/recoveryPasswordProfesores.js"
